@@ -17,8 +17,8 @@ Crispy VGA then adds a programmable amount of random noise to the VGA signal and
 
 Plug an existing tiny tapeout VGA project into the input of this design: connect the 8 signal pins of its output (uo_out) header to this design's input (ui_in) header, pin for pin, plus GND. Do not connect the 3V3 pins.
 Plug the output of this design into a standard VGA input monitor through a Tiny VGA PMOD.
-The board running this design must never drive ui_in, including while it boots: the demoboard SDK normally drives ui_in at start-up to read the chip ROM. Either boot it with the link unplugged, switch to ASIC_MANUAL_INPUTS, and only then connect the link; or set `mode = ASIC_MANUAL_INPUTS` and `force_shuttle = tt08` in its `config.ini` first, so it boots safely with the link attached. With the normal config, don't use `mpremote cp`/`run` on a linked board, because they soft-reset it.
-Power up both tiny tapeout boards and select the appropriate control bits for the level of noise that you want to see on the output VGA signal.
+The board running this design must never drive ui_in, including while it boots: the demoboard SDK normally drives ui_in at start-up to read the chip ROM. Either boot it with the link unplugged, switch to ASIC_MANUAL_INPUTS (the SDK mode in which the RP2040 leaves ui_in alone), and only then connect the link; or set `mode = ASIC_MANUAL_INPUTS` and `force_shuttle = tt08` in its `config.ini` first, so it boots safely with the link attached. With the normal config, don't use `mpremote cp`/`run` on a linked board, because they soft-reset it.
+Power up both tiny tapeout boards. The noise selects uio_in[5:0] are set in software by the RP2040 on this design's demoboard, for example with [demo/crispy_link.py](https://github.com/JamesTimothyMeech/James-Meech-TT08-Demoscene/blob/main/demo/crispy_link.py). The demoboard's DIP switches are wired to ui_in, which carries the incoming video, so they must stay OFF and cannot select the noise.
 The speed of the clock sets the look of the noise: about 25 MHz gives a fine colour shift, 1 kHz gives horizontal bands, and 100 Hz flashes the whole screen.
 
 ## Demo

@@ -4,7 +4,7 @@
 # Copy to the board:   mpremote cp crispy_link.py :
 # In the board's REPL:
 #     import crispy_link as c
-#     c.setup(tt)              # manual-inputs mode, Crispy VGA selected, noise off
+#     c.setup(tt)              # RP2040 leaves ui_in alone, Crispy VGA selected, noise off
 #     c.noise(tt, "B")         # noise on the blue LSB; also "G", "R", "RGB", "RGB+" (+ = MSBs too), "" = off
 #     c.clock(tt, 1_000_000)   # noise clock: slower gives longer horizontal streaks
 #
