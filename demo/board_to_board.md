@@ -25,7 +25,7 @@ row with the matching labels.
 At boot the demoboard SDK normally drives `ui_in` and reads the chip ROM through it, which fights the source board's
 outputs and fails to identify the chip. Either:
 
-- boot the Crispy board with the link unplugged, switch to `RPMode.ASIC_MANUAL_INPUTS`, and then connect the link; or
+- boot the Crispy board with the link unplugged, switch to `RPMode.ASIC_MANUAL_INPUTS` (the SDK mode in which the RP2040 leaves `ui_in` alone), and then connect the link; or
 - set its `config.ini` `[DEFAULT]` to `mode = ASIC_MANUAL_INPUTS` and `force_shuttle = tt08`. It then boots safely with
   the link attached.
 
@@ -43,7 +43,7 @@ On the Crispy board (`crispy_link.py` in this folder):
 
 ```python
 import crispy_link as c
-c.setup(tt)                # manual-inputs mode, Crispy VGA selected, noise off: clean pass-through
+c.setup(tt)                # RP2040 leaves ui_in alone, Crispy VGA selected, noise off: clean pass-through
 c.noise(tt, "R+")          # noise on: any of "R", "G", "B"; "+" also noises the MSBs; "" = off
 c.clock(tt, 1_000)         # noise clock: 25 MHz averages into a colour shift, 1 kHz gives bands, 100 Hz flashes the screen
 c.tone(tt, 440)            # a tone into uio[6]; the audio output uio[7] = tone XOR the noise (call again after noise())

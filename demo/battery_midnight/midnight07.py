@@ -12,7 +12,7 @@ SHOW = 20                 # seconds of midnight show before the next cycle
 
 
 def _press(tt, bit, n):
-    # One 50 ms press = one adjust step (the buttons are sampled once per video frame).
+    # One 50 ms pulse on an adjust input (driven by the RP2040) = one step: the clock samples them once per video frame.
     for _ in range(n):
         tt.ui_in.value = 1 << bit
         time.sleep_ms(50)
