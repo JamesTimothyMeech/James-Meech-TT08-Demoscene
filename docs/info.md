@@ -17,7 +17,8 @@ Crispy VGA then adds a programmable amount of random noise to the VGA signal and
 
 Plug an existing tiny tapeout VGA project into the input of this design: connect the 8 signal pins of its output (uo_out) header to this design's input (ui_in) header, pin for pin, plus GND. Do not connect the 3V3 pins.
 Plug the output of this design into a standard VGA input monitor through a Tiny VGA PMOD.
-Power up both tiny tapeout boards and select the appropriate control bits for the level of noise that you want to see on the output VGA signal. The board running this design must not drive ui_in: use the ASIC_MANUAL_INPUTS mode of the demoboard SDK.
+The board running this design must never drive ui_in, including while it boots: the demoboard SDK normally drives ui_in at start-up to read the chip ROM. Either boot it with the link unplugged, switch to ASIC_MANUAL_INPUTS, and only then connect the link; or set `mode = ASIC_MANUAL_INPUTS` and `force_shuttle = tt08` in its `config.ini` first, so it boots safely with the link attached. With the normal config, don't use `mpremote cp`/`run` on a linked board, because they soft-reset it.
+Power up both tiny tapeout boards and select the appropriate control bits for the level of noise that you want to see on the output VGA signal.
 The speed of the clock sets the look of the noise: about 25 MHz gives a fine colour shift, 1 kHz gives horizontal bands, and 100 Hz flashes the whole screen.
 
 ## Demo
@@ -28,4 +29,4 @@ A test for the real chip on the demoboard is in [test/chip/test_on_chip.py](http
 
 ## External hardware
 
-You will need a VGA input monitor and a second tiny tapeout board with a working VGA design that follows the standard Tiny VGA pinout, connected to this design's inputs by a board-to-board link (for example, jumper wires, or a Digilent 2x6 Pmod cable with gender changers). You will also need one Tiny VGA PMOD and one VGA cable for the output. An Audio PMOD on the bidirectional pins is optional, to hear the noisy audio.
+You will need a VGA input monitor and a second tiny tapeout board with a working VGA design that follows the standard Tiny VGA pinout, connected to this design's inputs by a board-to-board link that joins each output pin to the input pin with the matching label (o0 to i0 … o7 to i7) plus GND, with the 3V3 pins left unconnected. Jumper wires work. A Digilent 2x6 Pmod cable with gender changers alone swaps the two rows between two demoboards, so use the 2x6-to-dual-6-pin splitter at this design's end, with each 6-pin plug in the row with the matching labels. You will also need one Tiny VGA PMOD and one VGA cable for the output. An Audio PMOD on the bidirectional pins is optional, to hear the noisy audio.
