@@ -42,11 +42,11 @@ pinout:
   uo[7]: "hsync vga input"
 
   # Bidirectional pins
-  uio[0]: "Crispy input bit 0 that toggles the noise on the hsync signal on or off. Also adds one bit of noise to audio."
-  uio[1]: "Crispy input bit 1 toggles the noise on the B signal on or off. Also adds one bit of noise to audio."
-  uio[2]: "Crispy input bit 2 toggles the noise on the G signal on or off. Also adds one bit of noise to audio."
-  uio[3]: "Crispy input bit 3 toggles the noise on the R signal on or off. Also adds one bit of noise to audio."
-  uio[4]: "Crispy input bit 4 that toggles the noise on the vsync signal on or off. Also adds one bit of noise to audio."
+  uio[0]: "Crispy input bit 0 enables the noise on the hsync signal (1 = on, 0 = off). Also adds one bit of noise to audio."
+  uio[1]: "Crispy input bit 1 enables the noise on the B signal (1 = on, 0 = off). Also adds one bit of noise to audio."
+  uio[2]: "Crispy input bit 2 enables the noise on the G signal (1 = on, 0 = off). Also adds one bit of noise to audio."
+  uio[3]: "Crispy input bit 3 enables the noise on the R signal (1 = on, 0 = off). Also adds one bit of noise to audio."
+  uio[4]: "Crispy input bit 4 enables the noise on the vsync signal (1 = on, 0 = off). Also adds one bit of noise to audio."
   uio[5]: "Crispy input bit 5 that sets the noise level applied to the R, G, and B wires to high or low. Also adds one bit of noise to audio."
   uio[6]: "Audio input bit"
   uio[7]: "Audio output bit"
