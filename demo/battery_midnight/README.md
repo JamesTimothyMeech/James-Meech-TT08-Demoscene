@@ -17,4 +17,4 @@ PMOD and screen on the TT08 OUTPUT header, and the Audio PMOD on the TT08 BIDIR 
   `config.ini` `[DEFAULT]`: `project = tt_um_crispy_vga`, `mode = ASIC_MANUAL_INPUTS`, `force_shuttle = tt08`.
   With that config it never drives `ui_in`, so it is safe to power up with the link attached.
 
-Ctrl-C in either board's REPL stops the loop. Power both boards from the same power bank, because some banks switch off at low current.
+Ctrl-C in either board's REPL stops the loop. To skip it at power-up, create an empty `/no_midnight` file on the board. Power both boards from the same power bank, because some banks switch off at low current.

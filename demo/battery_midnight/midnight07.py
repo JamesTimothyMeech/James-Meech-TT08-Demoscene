@@ -21,6 +21,10 @@ def _press(tt, bit, n):
 
 
 def run(tt):
+    import os
+    if 'no_midnight' in os.listdir('/'):      # opt-out: create /no_midnight on the board
+        print("midnight07: /no_midnight found, not starting")
+        return
     tt.mode = RPMode.ASIC_RP_CONTROL
     tt.shuttle.tt_um_vga_clock.enable()
     tt.uio_oe_pico.value = 0

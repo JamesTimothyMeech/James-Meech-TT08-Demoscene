@@ -77,6 +77,10 @@ def _noise(tt, setting):
 
 
 def run(tt):
+    import os
+    if 'no_midnight' in os.listdir('/'):      # opt-out: create /no_midnight on the board
+        print("midnight08: /no_midnight found, not starting")
+        return
     tt.mode = RPMode.ASIC_MANUAL_INPUTS        # never drive ui_in
     tt.shuttle.tt_um_crispy_vga.enable()
     tt.uio_oe_pico.value = 0b0111_1111         # noise selects uio[5:0] + audio in uio[6]; uio[7] is the chip's audio out
