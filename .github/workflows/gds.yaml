@@ -39,6 +39,8 @@ jobs:
 
   viewer:
     needs: gds
+    # Only main may deploy to GitHub Pages in this repo, so skip the viewer on other branches.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write      # to deploy to Pages
